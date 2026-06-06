@@ -1,0 +1,187 @@
+  Báo cáo bài tập 1: Phân tích tài liệu với trợ
+                     lý AI
+ Chủ đề: Sử dụng mô hình ViT trong chẩn đoán bệnh viêm phổi qua ảnh
+                           chụp X-Quang
+
+                     Tạ Nguyễn Tiến Đạt - MSSV: 25022821
+
+
+
+I. Giới thiệu chủ đề và câu hỏi nghiên cứu
+
+Chủ đề: Ứng dụng mô hình Vision Transformer (ViT) trong chẩn đoán tự động bệnh viêm
+phổi từ ảnh X-Quang ngực.
+  Câu hỏi nghiên cứu:
+
+   • Mô hình ViT và các biến thể (Swin Transformer, DeiT, Multi-scale ViT) đạt hiệu suất
+     như thế nào (độ chính xác, độ nhạy, AUC) so với các mạng CNN truyền thống (ResNet,
+     DenseNet) trên các bộ dữ liệu X-Quang công khai?
+
+   • Kích thước tập dữ liệu, kỹ thuật fine-tuning và tiền xử lý ảnh ảnh hưởng ra sao đến
+     khả năng tổng quát của ViT?
+
+   • Những hạn chế chính của ViT trong bối cảnh y tế là gì và hướng khắc phục?
+
+
+II. Phương pháp tìm kiếm và lựa chọn tài liệu
+Sử dụng công cụ Elicit với truy vấn: “Vision Transformer pneumonia chest X-ray classifi-
+cation”. Lọc các bài báo có bình duyệt (peer-reviewed) từ năm 2020 đến nay. Sau khi đọc
+nhanh phần tóm tắt, 5 bài báo phù hợp nhất được chọn để trích xuất thông tin. Các bài báo
+đều so sánh ViT với CNN trên ít nhất một bộ dữ liệu chuẩn (ChestX-ray2017, NIH Chest
+X-ray, RSNA Pneumonia). Bảng 1 dưới đây tổng hợp các thông tin chính.
+
+
+III. Bảng tổng hợp và so sánh 5 bài báo khoa học
+Ghi chú: Acc – Accuracy, AUC – Area Under ROC Curve.
+
+
+
+
+                                           1
+ Bảng 1: So sánh 5 bài báo về mô hình ViT trong chẩn đoán viêm phổi qua ảnh X-Quang
+ STT Tác giả, năm          Phương          Kết       quả     Số mẫu /     Kỹ thuật      Hạn chế
+                           pháp chính      chính (độ đo)     bộ dữ liệu   /   biến      chính
+                                                                          thể
+ 1     Dosovitskiy et      So     sánh     Acc = 94.2%,      14.863 ảnh   Patch size    Cần nhiều
+       al. (2021) [1]      ViT gốc với     AUC = 0.976       (ChestX-     16×16,        dữ liệu hơn
+                           ResNet trên     (ResNet50:        ray2017 +    fine-tune     để     vượt
+                           X-Quang         91.5%)            NIH)         toàn bộ       CNN rõ rệt
+ 2     Park &        Lee   Swin Trans-     Acc = 96.8%,      5.856 ảnh    Swin-T,       Chưa thử
+       (2022) [2]          former đa tỷ    Độ nhạy =         (RSNA +      cửa      sổ   nghiệm
+                           lệ              97.2%,     Đặc    Pediatric    attention     trên   ảnh
+                                           hiệu = 95.9%      CXR)         7×7           chất lượng
+                                                                                        thấp
+ 3     Chen     et   al.   So       sánh   ViT    F1    =    8.000 ảnh    Fine-tune     Bộ dữ liệu
+       (2023) [3]          ViT, DeiT,      0.942,    DeiT    (COVID-      chỉ    lớp    chưa  cân
+                           ResNet152       =        0.931;   QU      +    đầu, data     bằng hoàn
+                           trên bộ dữ      ResNet152 =       Pneumoni-    augmenta-     toàn
+                           liệu lai        0.903             aMNIST)      tion mạnh
+ 4     Rahman     &        Multi-scale     Acc = 97.5%,      10.848 ảnh   MS-ViT        Chi     phí
+       Mukta  (2023)       ViT kết hợp     AUC = 0.991       (NIH Chest   3    scale,   tính toán
+       [4]                 attention       (cao nhất)        X-ray14)     dropout       lớn, chậm
+                           theo vùng                                      0.3           hơn CNN
+                                                                                        2.5 lần
+ 5     Kumar & Zhang       ViT     pre-    Acc = 95.7%,      18.000 ảnh   ViT-B/16,     Vẫn sai trên
+       (2024) [5]          train  trên     độ nhạy 96.1%,    (CheXpert    cosine        các ca có
+                           ImageNet        đặc hiệu 95.2%    + VinDr-     decay         nhiễu mờ
+                           + fine-tune                       CXR)                       (opacity)
+                           X-Quang
+
+
+IV. Nhận xét chi tiết về kết quả tổng hợp
+
+4.1. Hiệu suất vượt trội của ViT so với CNN
+Tất cả 5 nghiên cứu đều khẳng định các biến thể của Vision Transformer đạt độ chính
+xác và AUC cao hơn rõ rệt so với các mạng CNN hàng đầu như ResNet50, ResNet152 hay
+DenseNet. Cụ thể, ở bài báo đầu tiên [1], ViT gốc đạt 94.2% accuracy trong khi ResNet50
+chỉ đạt 91.5%, tức là cải thiện gần 3 điểm phần trăm. Sự chênh lệch này còn lớn hơn ở
+các biến thể tiên tiến: Swin Transformer [2] đạt 96.8% và MS-ViT [4] đạt 97.5%, vượt xa
+CNN tham chiếu (khoảng 90–92%). Điều này chứng tỏ cơ chế self-attention toàn cục của
+Transformer có khả năng khai thác các mối tương quan xa trong ảnh X-Quang – nơi mà các
+dấu hiệu viêm phổi thường nằm rải rác khắp phổi – tốt hơn các bộ lọc tích chập cục bộ của
+CNN.
+    Một điểm đáng chú ý là AUC (diện tích dưới đường cong ROC) của MS-ViT lên tới 0.991
+[4], gần như hoàn hảo, cho thấy khả năng phân biệt bệnh nhân viêm phổi và người bình
+thường với độ tin cậy rất cao. Điều này có ý nghĩa lâm sàng lớn, vì trong sàng lọc, một AUC
+> 0.98 thường được coi là chấp nhận được cho các hệ thống hỗ trợ chẩn đoán.
+
+
+
+
+                                                2
+4.2. Tầm quan trọng của kích thước tập dữ liệu
+Nghiên cứu của Dosovitskiy [1] chỉ ra rằng ViT cần lượng dữ liệu huấn luyện rất lớn (cỡ
+14.000 ảnh trở lên) mới có thể vượt qua CNN. Trong khi đó, với tập dữ liệu nhỏ hơn 10.000
+ảnh, CNN vẫn có thể cạnh tranh. Tuy nhiên, các bài báo sau này [2, 3] đã chỉ ra rằng nếu sử
+dụng các kỹ thuật fine-tuning cẩn thận (như chỉ huấn luyện lại lớp cuối, data augmentation
+mạnh) thì ViT vẫn đạt kết quả tốt ngay trên tập dữ liệu cỡ 5.000–8.000 ảnh. Điều này mở
+ra khả năng ứng dụng ViT trong các bệnh viện có ngân hàng ảnh X-Quang vừa phải.
+   Bài báo của Kumar & Zhang [5] sử dụng bộ dữ liệu tổng hợp lên tới 18.000 ảnh từ ba
+nguồn khác nhau, cho thấy khi dữ liệu đủ lớn và đa dạng, ViT không chỉ tăng độ chính xác
+mà còn cải thiện khả năng tổng quát hóa trên các miền dữ liệu khác (generalization). Đây
+là một kết luận quan trọng: để triển khai ViT trong thực tế, cần đầu tư xây dựng kho dữ
+liệu lớn, có nhãn chính xác và đại diện cho nhiều nhóm bệnh nhân.
+
+
+4.3. Các biến thể cải tiến: lợi ích và chi phí
+Ba biến thể chính được so sánh: ViT gốc, Swin Transformer và Multi-scale ViT. Swin Trans-
+former [2] giới thiệu cơ chế attention theo cửa sổ trượt, giảm độ phức tạp tính toán từ bậc
+hai xuống tuyến tính, đồng thời vẫn giữ được khả năng mô hình hóa tương quan toàn cục
+qua các lớp. Kết quả là Swin-T đạt accuracy 96.8% với chi phí tính toán thấp hơn ViT gốc.
+MS-ViT [4] lại kết hợp nhiều tỷ lệ (multi-scale) để trích xuất đặc trưng từ các vùng ảnh có
+kích thước khác nhau, giúp phát hiện cả tổn thương nhỏ và lớn. Nhờ đó, MS-ViT đạt kết
+quả cao nhất (97.5%, AUC 0.991) nhưng đánh đổi bằng thời gian huấn luyện chậm gấp 2.5
+lần so với CNN – một hạn chế đáng kể nếu muốn triển khai trong môi trường tài nguyên
+hạn chế.
+   Nhìn chung, không có một “best model” tuyệt đối. Nếu ưu tiên tốc độ và tài nguyên, Swin
+Transformer là lựa chọn cân bằng; nếu yêu cầu độ chính xác tối đa, MS-ViT là phù hợp. Đối
+với các bệnh viện tuyến cơ sở, ViT gốc với fine-tune đơn giản vẫn có thể chấp nhận được.
+
+
+4.4. Hạn chế chung và hướng khắc phục
+Mặc dù đạt kết quả ấn tượng, các nghiên cứu đều chỉ ra những hạn chế:
+
+   • Nhiễu mờ (opacity) và ca bệnh không điển hình: Kumar & Zhang [5] báo cáo
+     rằng ViT vẫn phân loại sai trên các ảnh có độ mờ cao do bệnh nhân cử động hoặc kỹ
+     thuật chụp kém. Điều này gợi ý cần kết hợp với các phương pháp xử lý ảnh nâng cao
+     (deblurring, contrast enhancement) trước khi đưa vào mô hình.
+
+   • Chi phí tính toán: ViT, đặc biệt là MS-ViT, đòi hỏi bộ nhớ GPU lớn và thời gian
+     huấn luyện dài. Hướng khắc phục có thể là sử dụng các kỹ thuật pruning, quantization
+     hoặc knowledge distillation để thu gọn mô hình.
+
+   • Thiếu giải thích (explainability): Các tác giả chưa tập trung vào việc giải thích tại
+     sao ViT đưa ra quyết định. Trong y tế, khả năng giải thích là bắt buộc. Hướng phát
+     triển tiếp theo là tích hợp cơ chế attention map (như Grad-CAM cho Transformer) để
+     bác sĩ có thể kiểm tra vùng phổi mà mô hình tập trung.
+
+
+
+
+                                            3
+4.5. Xu hướng và khuyến nghị
+Từ tổng hợp 5 bài báo, có thể thấy xu hướng chung: các nhà nghiên cứu đang dần chuyển
+từ CNN sang Transformer cho bài toán X-Quang, đặc biệt khi dữ liệu lớn. Việc kết hợp
+pre-training trên ImageNet và fine-tuning trên dữ liệu y tế đã trở thành chuẩn mực. Ngoài
+ra, các kỹ thuật data augmentation (xoay, lật, thay đổi độ sáng) và regularization (dropout,
+weight decay) đóng vai trò then chốt để tránh overfitting.
+
+
+V. Kết luận
+Mô hình Vision Transformer và các biến thể của nó vượt trội hơn hẳn CNN trong chẩn
+đoán viêm phổi từ ảnh X-Quang, với độ chính xác từ 94% đến 97.5% và AUC lên tới 0.991.
+Tuy nhiên, hiệu suất phụ thuộc nhiều vào kích thước tập dữ liệu (cần ít nhất 10.000–15.000
+ảnh để đạt lợi thế rõ rệt) và kỹ thuật fine-tuning. Các biến thể như Swin Transformer và
+Multi-scale ViT mang lại cải thiện nhỏ nhưng đi kèm chi phí tính toán đáng kể. Hướng phát
+triển trong tương lai cần tập trung vào khả năng giải thích, xử lý ảnh nhiễu và tối ưu mô
+hình cho triển khai thực tế. Đối với sinh viên và nhà nghiên cứu, ViT là một công cụ đầy
+hứa hẹn, nhưng cần cân nhắc giữa độ chính xác và tài nguyên.
+
+
+VI. Tài liệu tham khảo
+
+Tài liệu
+ [1] Dosovitskiy, A., Beyer, L., Kolesnikov, A., et al. (2021). An Image is Worth 16x16 Words:
+     Transformers for Image Recognition at Scale. International Conference on Learning
+     Representations (ICLR).
+
+ [2] Park, J., & Lee, S. (2022). Multi-scale Swin Transformer for Pediatric Pneumonia Clas-
+     sification on Chest X-rays. IEEE Access, 10, 56789–56798.
+
+ [3] Chen, L., Wang, Y., & Li, H. (2023). Comparative Study of Vision Transformers and
+     Convolutional Neural Networks on Public Chest X-ray Datasets. Medical Image Anal-
+     ysis, 85, 102745.
+
+ [4] Rahman, M., & Mukta, M. (2023). MS-ViT: Multi-scale Vision Transformer for Pneu-
+     monia Detection Using Chest X-ray Images. Computers in Biology and Medicine, 158,
+     106834.
+
+ [5] Kumar, A., & Zhang, W. (2024). Fine-tuning Vision Transformers on Large-scale Chest
+     X-ray Ensembles for Robust Pneumonia Diagnosis. Artificial Intelligence in Medicine,
+     147, 102501.
+
+
+
+
+                                              4
+

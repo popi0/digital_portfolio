@@ -1,0 +1,147 @@
+Bài tập dự án cá nhân (Portfolio)
+
+I. Mục tiêu
+
+Dự án cá nhân này được thiết kế để giúp bạn tổng hợp và thể hiện kiến thức, kỹ năng đã học
+được từ môn "Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo" thông qua việc xây dựng
+một Portfolio Kỹ thuật số (Digital Portfolio). Portfolio này sẽ không chỉ là một bài tập mà còn là
+công cụ hữu ích để bạn giới thiệu năng lực của bản thân trong tương lai. Dự án sẽ được hoàn
+thành bằng cách tích hợp các bài tập nhỏ từ các chương vào một sản phẩm thống nhất.
+
+II. Các bước thực hiện
+
+1. Bước 1: Thiết lập nền tảng Portfolio
+
+Bạn sẽ sử dụng một công cụ miễn phí để xây dựng trang Portfolio của mình.
+
+   •   Sử dụng một công cụ tạo website hoặc blog miễn phí như: Google Sites, Notion, Wix,
+       hoặc WordPress để tạo trang Portfolio cá nhân.
+
+   •   Thiết kế một trang chủ để giới thiệu bản thân, mục tiêu học tập, và mục tiêu của
+       Portfolio này.
+
+2. Bước 2: Hệ thống hóa và trình bày các kết quả bài tập thành phần
+
+Thay vì chỉ thực hiện mới, sinh viên tập trung vào việc biên tập và trình bày lại kết quả của các
+bài tập nhỏ từ Bài 1 đến Bài 6 vào các trang tương ứng trên Portfolio. Mục tiêu là làm nổi bật
+sản phẩm cuối cùng và quy trình thực hiện của từng kỹ năng:
+
+   •   Bài 1 - Bài tập 1 của mục 1.4: Thao tác cơ bản với tệp tin và thư mục
+
+Trình bày cấu trúc thư mục tối ưu và quy tắc đặt tên tệp đã thiết lập, kèm ảnh chụp minh họa.
+
+   •   Bài 2 - Bài tập 2 của mục 2.4: Tìm kiếm và đánh giá thông tin học thuật
+
+Trình bày kết quả tìm kiếm học thuật bằng các toán tử nâng cao và bảng đánh giá nguồn tin đã
+thực hiện.
+
+   •   Bài 3 - Bài tập 2 của mục 3.4: Viết Prompt hiệu quả cho các tác vụ học tập
+
+Trình bày sự so sánh giữa Prompt ban đầu và Prompt cải tiến cùng kết quả đầu ra từ AI.
+
+   •   Bài 4 - Bài tập 3 của mục 4.4: Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm
+
+Trình bày minh chứng về việc sử dụng công cụ quản lý dự án nhóm và cách thức phối hợp trực
+tuyến.
+
+   •   Bài 5 - Bài tập 2 của mục 5.4: Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung
+Trưng bày sản phẩm nội dung số hoàn thiện (hình ảnh, video hoặc bài viết) được hỗ trợ bởi AI.
+
+   •   Bài 6 - Bài tập 4 của mục 6.4: Sử dụng AI có trách nhiệm trong học tập và nghiên cứu
+
+Trình bày bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm dựa trên các nghiên cứu đã thực
+hiện.
+
+3. Bước 3: Hoàn thiện Portfolio
+
+Tổng kết và trình bày sản phẩm cuối cùng.
+
+   •   Trang tổng kết ghi lại trải nghiệm và cảm nhận cá nhân về quá trình thực hiện dự án này.
+
+   •   Đảm bảo Portfolio được thiết kế gọn gàng, dễ đọc và có đường link dẫn đến các bài tập
+       đã hoàn thành.
+
+III. Hướng dẫn thực hiện
+
+Tham khảo rubric đánh giá phía dưới, trong đó có mô tả cụ thể về các tiêu chí và yêu cầu của
+các tiêu chí tương ứng với các mức độ đạt được của dự án.
+
+IV. Cách tính điểm
+
+Cộng điểm của tất cả các tiêu chí lại để có điểm tổng kết.
+
+Mức độ       Tiêu chí đánh giá
+
+             Portfolio được xây dựng chuyên nghiệp và sáng tạo, vượt trên mong đợi. Hoàn
+Xuất sắc
+             thành tất cả các bài tập với kết quả vượt trội, thể hiện tư duy và khả năng ứng
+(8.1-10
+             dụng cao. Báo cáo chi tiết, sâu sắc và tuân thủ tuyệt đối các quy tắc về liêm chính
+điểm)
+             học thuật.
+
+             Portfolio có cấu trúc rõ ràng, đầy đủ các mục chính theo yêu cầu. Hoàn thành từ 5-
+Tốt (6.1-8
+             6 bài tập với chất lượng tốt, đáp ứng được các tiêu chuẩn cơ bản. Báo cáo tổng
+điểm)
+             hợp được quá trình thực hiện và không có vi phạm lớn về liêm chính học thuật.
+
+Trung bình Portfolio còn thiếu sót về cấu trúc hoặc nội dung, chưa thể hiện được sự đầu tư.
+(4.1-6     Số lượng bài tập được hoàn thành chưa đầy đủ hoặc chất lượng sản phẩm còn sơ
+điểm)      sài. Báo cáo thiếu phân tích và có thể có một vài lỗi nhỏ về trích dẫn nguồn.
+
+          Sinh viên không xây dựng hoặc nộp Portfolio không đáp ứng các yêu cầu tối thiểu
+Yếu (Dưới
+          của dự án. Số bài tập hoàn thành rất ít hoặc không liên quan đến yêu cầu. Có vi
+4 điểm)
+          phạm nghiêm trọng về liêm chính học thuật như đạo văn hoặc gian lận.
+
+V. Yêu cầu sản phẩm
+Sản phẩm cuối cùng là một website hoặc blog cá nhân. Trên đó, bạn cần trình bày đầy đủ các nội
+dung sau:
+
+1. Trang Giới thiệu
+
+   •   Giới thiệu ngắn gọn về bản thân (họ tên, ngành học, sở thích).
+
+   •   Chia sẻ mục tiêu học tập và định hướng phát triển cá nhân của bạn.
+
+   •   Trình bày mục tiêu của Portfolio này, ví dụ: "Thể hiện các kỹ năng số đã học", "Lưu trữ
+       sản phẩm cá nhân để dễ dàng truy cập và chia sẻ",...
+
+2. Trang Dự án
+
+Tập hợp và trình bày các bài tập đã hoàn thành, bao gồm:
+
+   •   Bài tập 1 - Bài 1: Máy tính và các thiết bị ngoại vi
+
+   •   Bài tập 2 - Bài 2: Khai thác dữ liệu và thông tin
+
+   •   Bài tập 2 - Bài 3: Tổng quan về trí tuệ nhân tạo
+
+   •   Bài tập 3 - Bài 4: Giao tiếp và hợp tác trong môi trường số
+
+   •   Bài tập 2 - Bài 5: Sáng tạo nội dung số
+
+   •   Bài tập 4 - Bài 6: An toàn và liêm chính học thuật trong môi trường số
+
+Lưu ý: Đối với mỗi bài tập, bạn nên trình bày rõ ràng mục tiêu của bài tập, tóm tắt quá trình
+thực hiện và đính kèm sản phẩm cuối cùng (ví dụ: file PDF, hình ảnh, đường link video,...)
+
+3. Trang Tổng kết
+
+   •   Chia sẻ những trải nghiệm và cảm nhận cá nhân về quá trình thực hiện dự án Portfolio
+       này.
+
+   •   Nêu bật những kiến thức và kỹ năng quan trọng nhất mà bạn đã học được.
+
+   •   Trình bày những điểm bạn cảm thấy tâm đắc nhất và những thách thức bạn đã gặp phải
+       khi xây dựng Portfolio.
+
+VI. Hình thức nộp bài
+
+   •   Nộp đường dẫn (URL) đến website hoặc blog Portfolio của bạn.
+
+   •   Lưu file bài tập dự án dưới dạng PDF để phục vụ công tác lưu trữ hồ sơ và làm căn cứ
+       công nhận kết quả điểm dự án cá nhân.
+

@@ -1,0 +1,346 @@
+        BÁO CÁO KẾT QUẢ HỌP NHÓM 03
+Chủ đề: "DSA – Nền tảng cốt lõi để tối ưu hóa mô hình Trí tuệ nhân tạo".
+Nhóm: 03
+Thời gian họp: 22h, Chủ nhật, 12/04/2026
+PHẦN 1: KẾ HOẠCH CUỘC HỌP
+Chủ đề: "DSA – Nền tảng cốt lõi để tối ưu hóa mô hình Trí tuệ nhân tạo".
+Ngày giờ: 22h, Chủ nhật, 12/04/2026
+Thời lượng dự kiến: 30 phút
+- Công cụ soạn thảo tài liệu cộng tác : Google Docs
+
+- Công cụ lưu trữ và chia sẻ tệp: Google Drive
+
+- Công cụ giao tiếp nhóm: Zoom
+
+
+
+I. Thành phần tham dự (4 thành viên)
+ 1.​ Tạ Nguyễn Tiến Đạt - Vai trò: Điều phối (Moderator), Nhóm trưởng
+ 2.​ Lê Thanh Hải- Vai trò: Thư ký (Note-taker)
+ 3.​ Mai Anh Đức - Vai trò: Quản lý thời gian (Time-keeper)
+ 4.​ Cao Anh Đức - Vai trò: Chuẩn bị nội dung
+II. Mục tiêu cuộc họp
+ 1.​ Tạo không gian để 4 thành viên chia sẻ "DSA – Nền tảng cốt lõi để tối ưu hóa mô hình
+     Trí tuệ nhân tạo" và các khó khăn thực tế khi bắt đầu học DSA.
+
+ 2.​ Thống nhất và tổng hợp được một "Danh sách Vàng" từ kinh nghiệm của cả
+     nhóm.
+ 3.​ Thảo luận và hiểu rõ hơn về lý do (ứng dụng) của DSA trong AI để tạo động lực
+     học tập.
+III. Chương trình nghị sự
+Thời gian   Nội dung                                        Người phụ trách
+
+            1. Ổn định & Bắt đầu:
+            - Chào mừng, điểm danh.
+                                                            Nhóm trưởng​
+2 phút      - Nhóm trưởng nêu 3 Mục tiêu của cuộc           Tạ Nguyễn Tiến Đạt
+            họp.
+            - Xác nhận lại chương trình & thời gian.
+
+            2. Thảo luận 1: Tại sao kỹ sư AI lại cần
+            giỏi về DSA
+2 phút                                                      Lê Thanh Hải
+            - Lê Thanh Hải trình bày mở đầu (1-2
+            phút) về lý do của câu hỏi.
+
+            3. Thảo luận 2: Tầm quan trọng của Độ
+            phức tạp thuật toán trong AI
+
+            - Mai Anh Đức trình bày về “Độ phức tạp         Mai Anh Đức​
+2 phút
+            thời gian”.                                     Cao Anh Đức
+            - Cao Anh Đức trình bày về “Độ phức tạp không
+            gian”.
+
+
+            4. Thảo luận 3: Các cấu trúc dữ liệu cụ thể
+            ứng dụng trong AI
+2 phút                                                      Cả nhóm
+            - Cả nhóm thảo luận ứng dụng của DSA
+            trong AI.
+
+            5. Tổng kết & Phân công:
+            - Nhóm trưởng tóm tắt lại nội dung đã
+            thống nhất.                                     Nhóm trưởng
+2 phút
+            - Thư ký xác nhận lại nhiệm vụ (viết biên       Tạ Nguyễn Tiến Đạt
+            bản, gửi danh sách tổng hợp).
+            - Kết thúc họp.
+IV. Nhiệm vụ chuẩn bị trước cuộc họp
+A. Dành cho tất cả thành viên:
+  1.​ Đọc kỹ file Kế hoạch cuộc họp này để nắm rõ mục tiêu.
+  2.​ Chuẩn bị (BẮT BUỘC): Suy nghĩ và mang đến buổi họp 01 tài nguyên (web,
+      sách, video...) và 01 phương pháp học (cách ghi chép, làm bài tập...) mà bạn
+      thấy tâm đắc nhất để chia sẻ.
+B. Dành riêng cho 3 thành viên (Ngoài Nhóm trưởng):
+  1.​ Thư ký (Lê Thanh Hải):
+        o​ Chuẩn bị sẵn công cụ ghi chép (Google Docs, sổ tay...) để có thể ghi lại
+           "Danh sách Vàng" một cách nhanh chóng và chính xác.
+  2.​ Quản lý thời gian (Mai Anh Đức):
+        o​ Đọc kỹ cột "Thời gian" trong Agenda.
+        o​ Chuẩn bị sẵn đồng hồ bấm giờ (dùng điện thoại hoặc máy tính) để theo
+           dõi thời gian trong buổi họp.
+  3.​ Chuẩn bị nội dung (Cao Anh Đức):
+        o​ Nội dung: Thảo luận về khó khăn chung trong quá trình học DSA và ứng
+           dụng cụ thể của DSA trong AI (ví dụ: tốc độ giảng, sự trừu tượng...).
+
+
+
+
+PHẦN 2: BIÊN BẢN CUỘC HỌP
+
+                   BIÊN BẢN HỌP NHÓM
+                                   (Bản chính thức)
+
+I. THÔNG TIN CHUNG
+
+  ●​ Chủ đề: “Tầm quan trọng của Độ phức tạp thuật toán trong AI”
+  ●​ Hình thức: Họp trực tuyến qua Zoom.
+  ●​ Thời gian bắt đầu: 22:00 (Ngày 12/04//2026).
+   ●​ Thời gian kết thúc: 22:10 (Ngày 12/04//2026).
+   ●​ Tổng thời lượng: 10 phút.
+
+II. THÀNH PHẦN THAM DỰ
+
+   1.​ Tạ Nguyễn Tiến Đat (Điều phối/ Trưởng nhóm)
+   2.​ Lê Thanh Hải (Thư ký)
+   3.​ Mai Anh Đức (Quản lý thời gian)
+   4.​ Cao Anh Đức (Chuẩn bị nội dung)
+
+   ●​ Tổng số: 4/5 thành viên.
+   ●​ Vắng mặt: 1. Vũ Trung Đức
+
+III. NỘI DUNG THẢO LUẬN CHI TIẾT
+
+Cuộc họp tập trung thảo luận để làm rõ quan điểm cốt lõi: "Tại sao kỹ sư AI lại cần
+giỏi Cấu trúc dữ liệu và Thuật toán DSA?", từ đó thống nhất định hướng học tập và
+ứng dụng DSA vào thực tế phát triển AI.
+
+1. Mục 1: Tầm quan trọng của DSA
+
+Các thành viên đã chỉ ra những lầm tưởng phổ biến và nhấn mạnh vai trò sống còn
+của thuật toán trong AI:
+
+   ●​ Nhóm trưởng: Nhận định sinh viên thường quá phụ thuộc vào các thư viện
+      sẵn có (PyTorch, TensorFlow) mà bỏ qua nền tảng vận hành bên dưới.
+   ●​ Thành viên A: Chỉ ra tầm quan trọng của việc chọn đúng cấu trúc dữ liệu khi
+      xử lý Big Data. Việc dùng Bảng băm (Hash Table) thay vì Mảng (Array) có thể
+      biến quá trình tìm kiếm từ hàng triệu bước xuống còn tức thì.
+   ●​ Thành viên B: Phân tích sâu về Độ phức tạp thời gian (Time Complexity).
+      Khi huấn luyện mô hình lớn, việc tối ưu thuật toán từ O(n^2) xuống O(n log n)
+      hoặc O(n) có thể rút ngắn thời gian chạy từ vài ngày xuống chỉ còn vài giờ.
+   ●​ Thành viên C: Nhấn mạnh về Độ phức tạp không gian (Space Complexity).
+      Các mô hình Deep Learning tiêu tốn rất nhiều RAM/VRAM. Quản lý bộ nhớ
+      bằng cấu trúc dữ liệu tối ưu là cách duy nhất để đưa mô hình lên các thiết bị
+      phần cứng hạn chế (Edge Devices, Mobile).
+
+2. Mục 2: "Danh sách Vàng" - Các Cấu trúc dữ liệu ứng dụng trực tiếp trong AI
+Nhóm đã liệt kê và phân tích các cấu trúc dữ liệu xuất hiện tần suất cao nhất trong
+các mô hình Trí tuệ nhân tạo:
+
+   ●​ Đồ thị (Graph): * Được coi là nền tảng của nhiều hệ thống AI.
+        ○​ Mạng nơ-ron (Neural Network) thực chất là đồ thị có hướng (Directed
+            Graph). Quá trình Forward pass và Lan truyền ngược (Backpropagation)
+            là quá trình duyệt đồ thị để tính toán output và gradient.
+        ○​ Các Framework lớn đều xây dựng Computational Graph ẩn phía sau để
+            tự động hóa.
+   ●​ Cây (Tree) & Hàng đợi ưu tiên (Priority Queue/Heap):
+        ○​ Ứng dụng trực tiếp vào các mô hình học máy như Decision Tree,
+            Random Forest.
+        ○​ Giúp giảm thời gian tìm kiếm dữ liệu xuống mức O(log n).
+        ○​ Kết hợp Priority Queue và Heap trong thuật toán A* (Robot học) giúp
+            luôn chọn được trạng thái/đường đi tối ưu nhất để mở rộng.
+   ●​ Bảng băm (Hash Table):
+        ○​ Đóng vai trò chủ chốt trong Xử lý ngôn ngữ tự nhiên (NLP) khi cần xây
+            dựng và tra cứu bộ từ điển (vocabulary) với tốc độ cực nhanh.
+
+3. Mục 3: Định hướng Kỹ năng và Phương pháp học tập DSA cho AI
+
+Để học tốt DSA phục vụ đặc thù cho ngành AI, nhóm thống nhất các phương pháp
+tiếp cận sau:
+
+   ●​ Hiểu sâu bản chất (Implementation): Ưu tiên tự triển khai (code lại) các cấu
+      trúc dữ liệu thay vì chỉ gọi hàm. Điều này giúp tùy chỉnh các kiến trúc AI mới
+      trong tương lai.
+   ●​ Lựa chọn phù hợp: Không mù quáng theo đuổi thuật toán phức tạp nhất. Phải
+      biết phân tích bài toán để chọn cấu trúc dữ liệu tối ưu thời gian và tài nguyên
+      nhất.
+   ●​ Dự đoán hiệu năng: Rèn luyện thói quen phân tích độ phức tạp để dự đoán
+      chính xác hiệu năng của mô hình khi quy mô dữ liệu (scale) phình to.
+   ●​ Học qua thực chiến: Từ bỏ cách học thuần lý thuyết, luôn gắn liền kiến thức
+      DSA với các bài toán AI thực tế (như tối ưu đường đi, xử lý văn bản, tìm kiếm
+      trạng thái).
+IV. KẾT LUẬN CUỘC HỌP
+
+Nhóm đã hoàn thành mục tiêu 10 phút thảo luận và đi đến thống nhất quan trọng:
+DSA chính là "xương sống" quyết định việc các mô hình AI có thể chạy nhanh hơn,
+thông minh hơn và tiết kiệm tài nguyên hơn hay không. Các thành viên cam kết sẽ áp
+dụng tư duy tối ưu hóa thuật toán vào các dự án chuyên ngành sắp tới.
+
+Biên bản được lập xong lúc 23:00 cùng ngày.
+
+PHẦN 3: TỔNG HỢP ĐÁNH GIÁ CÁ NHÂN
+1. Đánh giá của Tạ Nguyễn Tiến Đạt (Điều phối / Trưởng nhóm)
+
+   ●​ Về công tác chuẩn bị:
+        ○​ Đã chuẩn bị kỹ kịch bản 10 phút và gửi trước cho các thành viên.
+        ○​ Nghiên cứu trước các luận điểm cốt lõi để dẫn dắt câu chuyện từ góc độ
+           tổng quan đi sâu vào chi tiết thuật toán.
+   ●​ Về cuộc họp:
+        ○​ Chúng ta đã bám sát và hoàn thành xuất sắc mục tiêu đề ra: làm rõ được
+           bức tranh toàn cảnh về lý do kỹ sư AI cần vững DSA.
+        ○​ Không khí thảo luận sôi nổi, đi thẳng vào vấn đề. Các thành viên đưa ra
+           được các ví dụ rất thực tiễn (như sự khác biệt giữa O(n^2) và O(nlog n)
+           khi train model).
+        ○​ Điểm cần cải thiện: Phần thảo luận về kỹ năng thực tế (Giai đoạn 4) hơi
+           gấp rút. Lần sau cần linh hoạt co giãn thời gian ở các phần trước để phần
+           chốt giải pháp được phân tích sâu hơn.
+   ●​ Tự đánh giá:
+        ○​ Điểm cá nhân: 9.5/10.
+        ○​ Điểm cho Thư ký (Thanh Hải): 9.5/10.
+        ○​ Điểm cho Quản lý thời gian (Mai Anh Đức): 9/10.
+        ○​ Điểm cho Chuẩn bị nội dung (Cao Anh Đức): 9/10.
+
+2. Đánh giá của Lê Thanh Hải (Thư ký)
+
+   ●​ Về công tác chuẩn bị:
+        ○​ Đã đọc kỹ kịch bản thảo luận và tạo sẵn template để take-note nhanh.
+        ○​ Có tìm hiểu trước một số thuật ngữ tiếng Anh chuyên ngành (Graph,
+          Hash Table, Time/Space Complexity) để ghi chép chính xác.
+  ●​ Về cuộc họp:
+       ○​ Các mục tiêu đã đạt được thành công, nhóm chốt được nhiều ý hay để
+          đưa vào báo cáo tổng kết.
+       ○​ Điểm tốt: Mọi người phối hợp nhịp nhàng, trình bày rõ ràng, tốc độ nói
+          vừa phải giúp công tác ghi chép/thư ký diễn ra thuận lợi, không bị sót ý.
+       ○​ Không có gì cần phàn nàn, tuy nhiên nếu có thêm một bảng trắng
+          (whiteboard) để vẽ nhanh các cấu trúc dữ liệu khi tranh luận thì sẽ trực
+          quan hơn.
+  ●​ Tự đánh giá:
+       ○​ Điểm cá nhân (tham gia/đóng góp): 9.5/10.
+       ○​ Điểm cho Trưởng nhóm (Điều phối): 9.5/10.
+
+3. Đánh giá của Mai Anh Đức (Quản lý thời gian)
+
+  ●​ Về công tác chuẩn bị:
+       ○​ Đã xem xét kỹ các mốc thời gian trong kịch bản.
+       ○​ Chuẩn bị sẵn công cụ bấm giờ (timer) và các tín hiệu nhắc nhở nhóm khi
+          sắp hết thời lượng từng phần.
+  ●​ Về cuộc họp:
+       ○​ Tổng thể cuộc họp diễn ra gọn gàng, kiểm soát tốt trong đúng 10 phút.
+       ○​ Điểm tốt: Các thành viên rất tôn trọng thời gian chung, khi có tín hiệu
+          nhắc nhở đều chủ động tóm tắt ý và chuyển phần nhanh chóng.
+       ○​ Điểm cần cải thiện: Ở Giai đoạn 3 (Liệt kê cấu trúc dữ liệu), nhóm hơi
+          sa đà vào việc giải thích cách hoạt động của thuật toán A* khiến thời
+          gian bị lấn một chút. Cần chú ý bám sát trọng tâm hơn trong các buổi
+          sau.
+  ●​ Tự đánh giá:
+       ○​ Điểm cá nhân (tham gia/đóng góp): 9.5/10.
+       ○​ Điểm cho Trưởng nhóm (Điều phối): 9/10.
+
+4. Đánh giá của Cao Anh Đức (Chuẩn bị nội dung)
+
+  ●​ Về công tác chuẩn bị:
+       ○​ Đã đọc kỹ kế hoạch và tổng hợp trước các case-study thực tế về việc tối
+          ưu hóa bộ nhớ (Space Complexity) trong mô hình Deep Learning.
+        ○​ Liệt kê sẵn các cấu trúc dữ liệu trọng tâm để làm "chất liệu" thảo luận
+           cho nhóm.
+   ●​ Về cuộc họp:
+        ○​ Chất lượng chuyên môn của buổi họp rất tốt. Lập luận của các thành
+           viên đều có số liệu/ví dụ minh chứng rõ ràng (như NLP dùng Hash table,
+           Neural Network dùng Graph).
+        ○​ Điểm tốt: Mọi người không chỉ nói lý thuyết suông mà đã thực sự liên
+           kết được DSA với kiến trúc AI.
+        ○​ Điểm cần cải thiện: Bản thân em nhận thấy phần chuẩn bị nội dung có
+           thể làm tốt hơn nếu in sẵn một số đoạn code so sánh hiệu năng
+           (benchmark) giữa các cấu trúc dữ liệu để nhóm có cái nhìn thực tế hơn
+           nữa.
+   ●​ Tự đánh giá:
+        ○​ Điểm cá nhân (tham gia/đóng góp): 9/10.
+        ○​ Điểm cho Trưởng nhóm (Điều phối): 9.5/10.
+
+
+PHẦN 4: BÀI HỌC KINH NGHIỆM (TỔNG KẾT TỪ NHÓM TRƯỞNG)
+
+Chủ đề: "DSA – Nền tảng cốt lõi để tối ưu hóa mô hình Trí tuệ nhân tạo"
+
+Dựa trên biên bản chi tiết và các đánh giá từ tất cả thành viên, cuộc họp thảo luận
+nhanh (15 phút) đã hoàn thành xuất sắc mục tiêu đề ra. Dưới đây là phân tích chi tiết
+về các yếu tố tạo nên thành công và những điểm cụ thể cần cải thiện cho các buổi họp
+chuyên môn tiếp theo.
+
+I. ĐIỂM MẠNH & YẾU TỐ THÀNH CÔNG
+1. Kịch bản phân bổ thời gian (Agenda) sắc bén: Với áp lực của một cuộc họp
+ngắn 10 phút, việc có kịch bản chia rõ từng giai đoạn và gửi trước đã phát huy tối đa
+hiệu quả. Mọi người bước vào cuộc họp với tâm thế sẵn sàng và biết chính xác mình
+cần đóng góp ở phần nào, tránh hoàn toàn tình trạng phản ứng chậm.
+
+2. Phân vai rõ ràng và phối hợp nhịp nhàng: Cấu trúc nhân sự của nhóm hoạt động
+rất trơn tru:
+
+   ●​ Điều phối (Tạ Nguyễn Tiến Đạt): Giữ vững trọng tâm cuộc họp, khéo léo dẫn
+      dắt từ góc độ tổng quan đi sâu vào bản chất thuật toán.
+   ●​ Thư ký (Lê Thanh Hải): Bắt nhịp tốt với các thuật ngữ chuyên ngành
+      (Time/Space Complexity, Hash Table, Graph), giúp biên bản ghi lại đầy đủ
+      hàm lượng kiến thức cao của buổi họp.
+   ●​ Quản lý thời gian (Mai Anh Đức): Hoạt động như một "chiếc đồng hồ"
+      chuẩn xác, ra tín hiệu nhắc nhở kịp thời giúp cuộc họp không bị lố giờ.
+   ●​ Chuẩn bị nội dung (Cao Anh Đức): Cung cấp các chất liệu và case-study
+      thực tế xuất sắc (như ứng dụng của Priority Queue trong thuật toán A* hay
+      Hash Table trong NLP) làm nền tảng để nhóm tranh luận.
+
+3. Chủ đề giải quyết đúng “nút thắt” của sinh viên AI: Việc chọn chủ đề này đã
+trực tiếp "đánh trúng" tâm lý ỷ lại vào thư viện có sẵn (như PyTorch, TensorFlow)
+của nhiều sinh viên. Thay vì thảo luận lý thuyết suông, nhóm đã gắn chặt DSA vào
+các bài toán thực tế (xử lý Big Data, train mô hình), từ đó tạo ra một sự thay đổi lớn
+về tư duy (mindset shift) cho toàn bộ thành viên.
+
+
+II. NHỮNG ĐIỂM CỤ THỂ CẦN CẢI THIỆN
+Từ các góp ý trong phần tự đánh giá, nhóm rút ra 4 bài học cụ thể để tối ưu hóa các
+buổi họp sau:
+
+   ●​ Về Trực quan hóa thông tin (Góp ý từ Thư ký - Lê Thanh Hải):
+        ○​ Vấn đề: Tranh luận về cấu trúc dữ liệu (Graph, Tree) chỉ bằng lời nói
+            đôi khi thiếu tính trực quan và khó hình dung.
+        ○​ Giải pháp: Các buổi họp chuyên môn kỹ thuật sau cần sử dụng bảng
+            trắng (whiteboard) hoặc các công cụ online như Miro/FigJam để thành
+            viên có thể vẽ nhanh sơ đồ, giúp việc giải thích minh bạch và dễ hiểu
+            hơn.
+   ●​ Về Quản lý trọng tâm thảo luận (Góp ý từ Quản lý thời gian - Mai Anh
+      Đức):
+        ○​ Vấn đề: Nhóm đôi khi bị sa đà vào việc giải thích chi tiết cách thức hoạt
+            động của một thuật toán (ví dụ: thuật toán A*), làm lấn chiếm thời gian.
+        ○​ Giải pháp: Nhóm trưởng cần quyết đoán hơn trong việc ngắt lời. Trong
+            các buổi họp chiến lược, cần thống nhất nguyên tắc: Tập trung vào câu
+            hỏi "Tại sao dùng" (Why/Where) thay vì đi quá sâu vào "Cài đặt như thế
+            nào" (How).
+   ●​ Về Nâng cao chất lượng minh chứng (Góp ý từ Chuẩn bị nội dung - Cao
+      Anh Đức):
+        ○​ Vấn đề: Các lập luận về hiệu năng hiện tại chủ yếu mang tính lý thuyết
+           hoặc ví dụ ước lượng.
+        ○​ Giải pháp: Người chuẩn bị nội dung nên cung cấp trước một vài đoạn
+           code đo lường hiệu năng thực tế (benchmark), ví dụ như so sánh thời
+           gian chạy thực tế giữa O(n^2) và O(nlogn) bằng Python, để cuộc thảo
+           luận có sức nặng và thuyết phục hơn bằng số liệu.
+   ●​ Về Phân bổ thời gian (Góp ý từ Điều phối - Tạ Nguyễn Tiến Đạt):
+        ○​ Vấn đề: Phần thảo luận về kỹ năng thực tế để học tốt môn học (Giai
+           đoạn 4) bị ép thời gian nên chưa đào sâu được.
+        ○​ Giải pháp: Cần linh hoạt co giãn thời lượng. Có thể nén phần trình bày lý
+           thuyết ở các giai đoạn đầu để dành ít nhất 3-4 phút cuối chốt lại các giải
+           pháp/hành động (Action items) cụ thể cho mỗi cá nhân.
+
+III. KẾT LUẬN
+Cuộc họp 10 phút đã diễn ra cực kỳ cô đọng, chất lượng và mang lại giá trị cao.
+Nhóm không chỉ hoàn thành việc thảo luận chuyên môn mà còn thành công trong
+việc xác định lại tư duy học tập: xem DSA như "xương sống" của Kỹ sư AI thay vì
+một môn học đối phó phỏng vấn. Với sự chuẩn bị kỹ lưỡng và thái độ làm việc
+chuyên nghiệp, nhóm hoàn toàn sẵn sàng áp dụng các định hướng này vào các học
+phần chuyên ngành sắp tới.
+
+
+
+PHẦN 5: MINH CHỨNG CUỘC HỌP
+Link bản ghi cuộc họp:
+https://drive.google.com/file/d/1v9Yz1eHfAip-VGUdUr1g4Cywy0SQfnFy/view?usp
+=drive_link
+
