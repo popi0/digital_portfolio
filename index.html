@@ -1,483 +1,887 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Digital Portfolio - Tạ Nguyễn Tiến Đạt</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Nguyễn Ngọc Bảo Châu · Digital Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            primary: { 50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe', 300: '#93c5fd', 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8', 800: '#1e40af', 900: '#1e3a8a' }
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    * { font-family: 'Inter', sans-serif; }
-    html { scroll-behavior: smooth; }
-    body { background: #f8fafc; }
-    .nav-link.active { color: #1e40af !important; font-weight: 600; position: relative; }
-    .nav-link.active::after { content: ''; position: absolute; bottom: -2px; left: 0; right: 0; height: 3px; background: #1e40af; border-radius: 1.5px; }
-    .card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
-    .card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -12px rgba(30,64,175,0.18) !important; }
-    .tab-panel { animation: fadeUp 0.35s ease forwards; }
-    @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-    .badge { display: inline-flex; align-items: center; font-size: 0.65rem; font-weight: 600; padding: 0.2rem 0.6rem; border-radius: 9999px; letter-spacing: 0.02em; }
-    .gradient-text { background: linear-gradient(135deg, #1e40af, #3b82f6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-    .progress-bar { height: 4px; background: #e2e8f0; border-radius: 2px; overflow: hidden; }
-    .progress-bar .fill { height: 100%; width: 0%; background: linear-gradient(90deg, #1e40af, #3b82f6); border-radius: 2px; transition: width 0.6s ease; }
-    .float-btn { position: fixed; bottom: 24px; right: 24px; z-index: 50; width: 48px; height: 48px; border-radius: 50%; background: #1e40af; color: white; display: none; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(30,64,175,0.3); cursor: pointer; transition: transform 0.2s; }
-    .float-btn:hover { transform: scale(1.1); }
-    .float-btn.show { display: flex; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      line-height: 1.6;
+      background: #0b1424;
+      color: #fff;
+    }
+
+    /* ===== NAV ===== */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 72px;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(11,20,36,0.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .nav-logos {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .nav-logos img {
+      height: 30px;
+      width: auto;
+      display: block;
+      filter: brightness(1.2);
+    }
+    .nav-logos .sep {
+      width: 1px;
+      height: 22px;
+      background: rgba(255,255,255,0.12);
+    }
+    .nav-brand-text {
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid rgba(255,255,255,0.08);
+      padding-left: 1rem;
+    }
+    .nav-brand-text .name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.3;
+    }
+    .nav-brand-text .sub {
+      font-size: 0.52rem;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 400;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 2px;
+      list-style: none;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px;
+      padding: 3px;
+    }
+    .nav-tabs li button {
+      color: rgba(255,255,255,0.35);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      padding: 0.45rem 1.2rem;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      white-space: nowrap;
+    }
+    .nav-tabs li button:hover { color: rgba(255,255,255,0.8); }
+    .nav-tabs li button.active {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+
+    /* ===== PAGES ===== */
+    .page-container {
+      height: 100vh;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+    .page {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 92px 2rem 2rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+      overflow-y: auto;
+    }
+    .page.active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 1;
+    }
+    .page-inner {
+      max-width: 1040px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .page::-webkit-scrollbar { width: 4px; }
+    .page::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+
+    /* ===== HOME ===== */
+    #page-home {
+      background: linear-gradient(170deg, #0b1424 0%, #111d36 40%, #172844 100%);
+      text-align: center;
+    }
+    #page-home .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      color: #7c9fe8;
+      margin-bottom: 1.25rem;
+      background: rgba(100,150,255,0.06);
+      border: 1px solid rgba(100,150,255,0.08);
+      font-weight: 500;
+    }
+    #page-home .hero-badge .dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #fbbf24;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    #page-home h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 3.4rem;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.5px;
+    }
+    #page-home h1 .grad {
+      background: linear-gradient(135deg, #7c9fe8, #60d0c4, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-subtitle {
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.4);
+      max-width: 460px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .stat-card {
+      padding: 1.25rem 1.75rem;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.04);
+      background: rgba(255,255,255,0.02);
+      min-width: 120px;
+      transition: all 0.3s ease;
+    }
+    .stat-card:hover {
+      border-color: rgba(255,255,255,0.08);
+      transform: translateY(-3px);
+      background: rgba(255,255,255,0.03);
+    }
+    .stat-card .num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #7c9fe8, #60d0c4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-card .label {
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.3);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 0.1rem;
+    }
+    .stat-card .num.gold {
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-card .num.pink {
+      background: linear-gradient(135deg, #f472b6, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-card .num.mono {
+      font-size: 1rem;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #fbbf24, #f472b6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page-footer {
+      margin-top: 2.5rem;
+      text-align: center;
+      opacity: 0.15;
+      font-size: 0.65rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ===== ABOUT ===== */
+    #page-about {
+      background: linear-gradient(170deg, #f8f4ed 0%, #f0e8db 50%, #ede3d2 100%);
+      color: #1a1a2e;
+    }
+    #page-about .page-inner {
+      background: rgba(255,255,255,0.6);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 24px;
+      padding: 2.5rem;
+      box-shadow: 0 16px 64px rgba(0,0,0,0.04);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+    .about-wrap {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .about-side { text-align: center; }
+    .about-avatar {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed, #ec4899);
+    }
+    .about-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #f8f4ed;
+      display: block;
+    }
+    .about-side h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 0.1rem;
+    }
+    .about-side .role {
+      font-size: 0.75rem;
+      color: #64748b;
+    }
+    .about-side .mssv {
+      display: inline-block;
+      margin-top: 0.5rem;
+      padding: 0.2rem 0.8rem;
+      border-radius: 50px;
+      background: rgba(37,99,235,0.06);
+      color: #2563eb;
+      font-size: 0.68rem;
+      font-weight: 600;
+    }
+    .about-main .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.85rem;
+      border-radius: 50px;
+      background: rgba(37,99,235,0.06);
+      border: 1px solid rgba(37,99,235,0.08);
+      font-size: 0.68rem;
+      color: #2563eb;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+    .about-main h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      letter-spacing: -0.5px;
+      color: #0f172a;
+    }
+    .about-main h2 .grad {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .about-main p {
+      font-size: 0.9rem;
+      line-height: 1.8;
+      margin-bottom: 0.7rem;
+      color: #475569;
+    }
+    .about-main p strong { color: #0f172a; font-weight: 600; }
+    .about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 1.25rem;
+    }
+    .about-tags span {
+      padding: 0.25rem 0.85rem;
+      border-radius: 50px;
+      border: 1px solid rgba(0,0,0,0.04);
+      background: rgba(255,255,255,0.5);
+      font-size: 0.75rem;
+      color: #475569;
+      font-weight: 400;
+      transition: all 0.3s ease;
+    }
+    .about-tags span:hover {
+      border-color: #2563eb;
+      color: #2563eb;
+    }
+
+    /* ===== PROJECTS ===== */
+    #page-projects {
+      background: linear-gradient(170deg, #0f0b24 0%, #1a1040 40%, #241852 100%);
+    }
+    .proj-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      gap: 1rem;
+    }
+    .proj-header .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.85rem;
+      border-radius: 50px;
+      background: rgba(232,112,96,0.08);
+      border: 1px solid rgba(232,112,96,0.08);
+      font-size: 0.68rem;
+      color: #e87060;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+    .proj-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .proj-header h2 .grad {
+      background: linear-gradient(135deg, #a78bfa, #e87060, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .proj-header .desc {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.3);
+      font-weight: 300;
+      margin-top: 0.1rem;
+    }
+    .proj-count {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #a78bfa, #e87060);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255,255,255,0.04);
+      background-color: rgba(255,255,255,0.02);
+    }
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+    .proj-card {
+      display: flex;
+      flex-direction: column;
+      color: inherit;
+      text-decoration: none;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.04);
+      background: rgba(255,255,255,0.02);
+      padding: 1.4rem;
+      transition: all 0.35s cubic-bezier(0.22,1,0.36,1);
+      position: relative;
+      overflow: hidden;
+    }
+    .proj-card:hover {
+      border-color: rgba(255,255,255,0.08);
+      transform: translateY(-5px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.3);
+    }
+    .proj-card .p-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+    .proj-card .num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      opacity: 0.12;
+      line-height: 1;
+    }
+    .proj-card .bai {
+      font-size: 0.6rem;
+      color: rgba(255,255,255,0.25);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .proj-card .icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      background: rgba(167,139,250,0.08);
+      color: #a78bfa;
+    }
+    .proj-card:nth-child(2) .icon-box,
+    .proj-card:nth-child(5) .icon-box {
+      background: rgba(232,112,96,0.08);
+      color: #e87060;
+    }
+    .proj-card:nth-child(3) .icon-box,
+    .proj-card:nth-child(6) .icon-box {
+      background: rgba(251,191,36,0.08);
+      color: #fbbf24;
+    }
+    .proj-card h3 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      line-height: 1.3;
+    }
+    .proj-card p {
+      font-size: 0.78rem;
+      line-height: 1.6;
+      margin-bottom: 0.75rem;
+      color: rgba(255,255,255,0.3);
+      font-weight: 300;
+      flex: 1;
+    }
+    .proj-card .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+      margin-bottom: 0.75rem;
+    }
+    .proj-card .meta span {
+      padding: 0.1rem 0.5rem;
+      border-radius: 5px;
+      background: rgba(255,255,255,0.02);
+      font-size: 0.6rem;
+      color: rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.02);
+    }
+    .proj-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 1rem;
+      border-radius: 8px;
+      border: none;
+      background: rgba(167,139,250,0.08);
+      color: #a78bfa;
+      font-size: 0.72rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Inter', sans-serif;
+      text-decoration: none;
+      align-self: flex-start;
+    }
+    .proj-card:nth-child(2) .proj-btn,
+    .proj-card:nth-child(5) .proj-btn {
+      background: rgba(232,112,96,0.08);
+      color: #e87060;
+    }
+    .proj-card:nth-child(3) .proj-btn,
+    .proj-card:nth-child(6) .proj-btn {
+      background: rgba(251,191,36,0.08);
+      color: #fbbf24;
+    }
+    .proj-btn:hover {
+      transform: translateX(4px);
+      background: rgba(167,139,250,0.14);
+    }
+    .proj-card:nth-child(2) .proj-btn:hover { background: rgba(232,112,96,0.14); }
+    .proj-card:nth-child(3) .proj-btn:hover,
+    .proj-card:nth-child(6) .proj-btn:hover { background: rgba(251,191,36,0.14); }
+
+    /* ===== SUMMARY ===== */
+    #page-summary {
+      background: linear-gradient(170deg, #0a1f1a 0%, #0f2a24 40%, #14362e 100%);
+    }
+    .summ-header {
+      margin-bottom: 1.75rem;
+    }
+    .summ-header .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.85rem;
+      border-radius: 50px;
+      background: rgba(45,212,191,0.08);
+      border: 1px solid rgba(45,212,191,0.08);
+      font-size: 0.68rem;
+      color: #5eead4;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+    .summ-header h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .summ-header h2 .grad {
+      background: linear-gradient(135deg, #5eead4, #2dd4bf, #14b8a6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .summ-header .desc {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.3);
+      font-weight: 300;
+      margin-top: 0.1rem;
+    }
+    .summ-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+    .summ-card {
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.04);
+      background: rgba(255,255,255,0.02);
+      padding: 1.4rem;
+      transition: all 0.35s cubic-bezier(0.22,1,0.36,1);
+    }
+    .summ-card:hover {
+      border-color: rgba(255,255,255,0.08);
+      transform: translateY(-4px);
+    }
+    .summ-card .icon-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .summ-card:nth-child(1) .icon-box { background: rgba(45,212,191,0.08); color: #5eead4; }
+    .summ-card:nth-child(2) .icon-box { background: rgba(251,191,36,0.08); color: #fbbf24; }
+    .summ-card:nth-child(3) .icon-box { background: rgba(232,112,96,0.08); color: #e87060; }
+    .summ-card:nth-child(4) .icon-box { background: rgba(167,139,250,0.08); color: #a78bfa; }
+    .summ-card h3 {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+    .summ-card p {
+      font-size: 0.78rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.3);
+      font-weight: 300;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 968px) {
+      .about-wrap { grid-template-columns: 1fr; gap: 2rem; }
+      .about-side { max-width: 240px; margin: 0 auto; }
+    }
+    @media (max-width: 820px) {
+      .proj-grid { grid-template-columns: 1fr 1fr; }
+      .summ-grid { grid-template-columns: 1fr 1fr; }
+      #page-home h1 { font-size: 2.4rem; }
+    }
+    @media (max-width: 640px) {
+      .navbar { padding: 0 1rem; height: 64px; }
+      .nav-logos img { height: 24px; }
+      .nav-tabs li button { font-size: 0.68rem; padding: 0.3rem 0.65rem; }
+      .nav-brand-text .name { font-size: 0.7rem; }
+      .nav-brand-text .sub { font-size: 0.45rem; }
+      .nav-brand-text { padding-left: 0.6rem; }
+      #page-home h1 { font-size: 1.8rem; }
+      .proj-header { flex-direction: column; align-items: flex-start; }
+      .proj-grid { grid-template-columns: 1fr; }
+      .summ-grid { grid-template-columns: 1fr; }
+      #page-about .page-inner { padding: 1.5rem; }
+      .page { padding: 80px 1rem 1rem; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- ======================== NAVIGATION ======================== -->
-  <nav class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-md border-b border-gray-200 z-40 shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="flex items-center justify-between h-16">
-        <a href="#" onclick="switchTab('home'); return false;" class="flex items-center gap-1.5">
-          <img src="https://cdnportal.vnu.edu.vn/data/0/images/2025/03/06/upload_1/logo-vnu.svg" alt="VNU" class="h-7 w-auto">
-          <img src="https://uet.edu.vn/wp-content/uploads/2026/01/Logo1.png" alt="UET" class="h-7 w-auto">
-        </a>
-        <div class="hidden md:flex items-center gap-8">
-          <a href="#" onclick="switchTab('home'); return false;" class="nav-link text-sm font-medium text-gray-600 hover:text-primary-800 transition" data-tab="home">Giới thiệu</a>
-          <a href="#" onclick="switchTab('projects'); return false;" class="nav-link text-sm font-medium text-gray-600 hover:text-primary-800 transition" data-tab="projects">Dự án</a>
-          <a href="#" onclick="switchTab('summary'); return false;" class="nav-link text-sm font-medium text-gray-600 hover:text-primary-800 transition" data-tab="summary">Tổng kết</a>
-        </div>
-        <button id="menu-btn" class="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 focus:outline-none">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <div class="nav-logos">
+        <img src="portfolio/logo-vnu.png" alt="VNU">
+        <div class="sep"></div>
+        <img src="portfolio/logo-ueb.png" alt="UEB">
+      </div>
+      <div class="nav-brand-text">
+        <span class="name">Nguyễn Ngọc Bảo Châu</span>
+        <span class="sub">Digital Portfolio</span>
       </div>
     </div>
-    <div id="mobile-menu" class="hidden md:hidden border-t border-gray-100 bg-white px-4 pb-4 space-y-1">
-      <a href="#" onclick="switchTab('home'); return false;" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-primary-50 hover:text-primary-800 transition" data-tab="home">Giới thiệu</a>
-      <a href="#" onclick="switchTab('projects'); return false;" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-primary-50 hover:text-primary-800 transition" data-tab="projects">Dự án</a>
-      <a href="#" onclick="switchTab('summary'); return false;" class="block px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-primary-50 hover:text-primary-800 transition" data-tab="summary">Tổng kết</a>
-    </div>
+    <ul class="nav-tabs" id="navTabs">
+      <li><button class="active" data-page="home">Trang chủ</button></li>
+      <li><button data-page="about">Giới thiệu</button></li>
+      <li><button data-page="projects">Dự án</button></li>
+      <li><button data-page="summary">Tổng kết</button></li>
+    </ul>
   </nav>
 
-  <!-- Back to top -->
-  <div id="back-to-top" class="float-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
-  </div>
+  <!-- PAGES -->
+  <div class="page-container">
 
-  <!-- ======================== MAIN ======================== -->
-  <main class="pt-16">
-
-    <!-- ============== HOME ============== -->
-    <section id="panel-home" class="tab-panel max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-
-      <!-- Hero -->
-      <div class="flex flex-col md:flex-row items-center md:items-start gap-8 mb-10">
-        <div class="relative shrink-0">
-          <img src="AVATAR.jpg" alt="Tạ Nguyễn Tiến Đạt" class="w-36 h-36 rounded-full object-cover shadow-xl shadow-primary-200">
-          <div class="absolute -bottom-1 -right-1 w-10 h-10 bg-green-400 border-4 border-white rounded-full flex items-center justify-center shadow">
-            <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+    <!-- HOME - Navy -->
+    <div class="page active" id="page-home">
+      <div class="page-inner">
+        <div class="hero-badge"><span class="dot"></span> Digital Portfolio 2026</div>
+        <h1>Sinh viên <span class="grad">Kinh tế</span><br>Kỷ nguyên số</h1>
+        <p class="hero-subtitle">
+          Theo đuổi sự kết hợp giữa tư duy kinh tế và công nghệ số
+          để tạo ra giá trị bền vững trong kỷ nguyên chuyển đổi số.
+        </p>
+        <div class="stats">
+          <div class="stat-card">
+            <div class="num">6</div>
+            <div class="label">Bài tập</div>
+          </div>
+          <div class="stat-card">
+            <div class="num">3</div>
+            <div class="label">Kỹ năng số</div>
+          </div>
+          <div class="stat-card">
+            <div class="num pink">1</div>
+            <div class="label">Hành trình</div>
+          </div>
+          <div class="stat-card">
+            <div class="num mono">25050864</div>
+            <div class="label">MSSV</div>
           </div>
         </div>
-        <div class="text-center md:text-left">
-          <h1 class="text-3xl md:text-4xl font-extrabold text-gray-900">Tạ Nguyễn Tiến Đạt</h1>
-          <div class="flex flex-wrap justify-center md:justify-start gap-x-4 gap-y-1 mt-2 text-sm">
-            <span class="bg-primary-100 text-primary-800 font-semibold px-3 py-0.5 rounded-full">MSSV: 25022821</span>
-            <span class="bg-gray-100 text-gray-700 font-medium px-3 py-0.5 rounded-full">Lớp: K70A-AI1</span>
-            <span class="bg-gray-100 text-gray-700 font-medium px-3 py-0.5 rounded-full">Ngành: Trí tuệ nhân tạo</span>
-          </div>
-          <p class="text-gray-500 mt-2 text-sm">Trường Đại học Công nghệ - Đại học Quốc gia Hà Nội</p>
-          <div class="flex justify-center md:justify-start gap-3 mt-4">
-            <span class="badge bg-blue-100 text-blue-800 border border-blue-200">&#128187; CNTT</span>
-            <span class="badge bg-purple-100 text-purple-800 border border-purple-200">&#129302; AI</span>
-            <span class="badge bg-green-100 text-green-800 border border-green-200">&#128202; Data Science</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Mục tiêu Portfolio -->
-      <div class="bg-gradient-to-r from-primary-50 to-blue-50 border-l-4 border-primary-700 rounded-r-xl p-6 mb-8">
-        <h2 class="text-lg font-bold text-primary-900 mb-3">&#127919; Mục tiêu Portfolio</h2>
-        <ul class="space-y-2">
-          <li class="flex items-start gap-3">
-            <span class="w-6 h-6 rounded-full bg-primary-200 text-primary-800 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</span>
-            <span class="text-gray-700">Thể hiện các kỹ năng số đã học trong môn "Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo"</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="w-6 h-6 rounded-full bg-primary-200 text-primary-800 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</span>
-            <span class="text-gray-700">Lưu trữ sản phẩm cá nhân để dễ dàng truy cập và chia sẻ</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="w-6 h-6 rounded-full bg-primary-200 text-primary-800 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">3</span>
-            <span class="text-gray-700">Xây dựng thương hiệu cá nhân trong lĩnh vực Trí tuệ nhân tạo</span>
-          </li>
-        </ul>
-      </div>
-
-      <!-- 2 cột: Sở thích & Mục tiêu -->
-      <div class="grid md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-white border border-gray-200 rounded-xl p-6 card shadow-sm">
-          <h2 class="text-lg font-bold text-gray-900 mb-3">&#10084;&#65039; Sở thích cá nhân</h2>
-          <p class="text-gray-600 leading-relaxed">
-            Tôi đam mê lập trình, nghiên cứu các mô hình Trí tuệ nhân tạo và Học máy. 
-            Yêu thích đọc sách về công nghệ, khoa học máy tính và các ứng dụng AI trong y tế. 
-            Ngoài ra, tôi còn thích chơi cờ vua, nghe nhạc và khám phá các công cụ AI mới.
-          </p>
-        </div>
-        <div class="bg-white border border-gray-200 rounded-xl p-6 card shadow-sm">
-          <h2 class="text-lg font-bold text-gray-900 mb-3">&#127891; Mục tiêu học tập &amp; Định hướng</h2>
-          <p class="text-gray-600 leading-relaxed">
-            Mục tiêu trước mắt của tôi là hoàn thành tốt chương trình đào tạo ngành Trí tuệ nhân tạo 
-            tại Trường Đại học Công nghệ, ĐHQGHN. Tôi mong muốn trở thành một Kỹ sư AI có năng lực 
-            chuyên môn vững vàng, có khả năng ứng dụng các mô hình học sâu vào giải quyết các 
-            bài toán thực tế, đặc biệt trong lĩnh vực y tế và chăm sóc sức khỏe.
-          </p>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ============== PROJECTS ============== -->
-    <section id="panel-projects" class="tab-panel max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 hidden">
-
-      <div class="flex items-center justify-between mb-2">
-        <h2 class="text-3xl font-extrabold text-gray-900">&#128203; Dự án / Bài tập</h2>
-        <span class="text-sm text-gray-400 bg-gray-100 px-3 py-1 rounded-full">7 bài tập</span>
-      </div>
-      <p class="text-gray-500 mb-8">Danh sách các bài tập đã hoàn thành trong môn "Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo".</p>
-
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- ========== DỰ ÁN 1 ========== -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden card flex flex-col">
-          <div class="h-1.5 bg-gradient-to-r from-blue-600 to-cyan-500"></div>
-          <div class="p-6 flex flex-col flex-1">
-            <div class="flex items-center gap-2 mb-3">
-              <span class="badge bg-blue-100 text-blue-800">Bài 1</span>
-              <span class="text-xs text-gray-400">Mục 1.4</span>
-            </div>
-            <h3 class="text-base font-bold text-gray-900 mb-1">Thao tác cơ bản với tệp tin và thư mục</h3>
-            <p class="text-xs text-gray-400 italic mb-3">Máy tính và các thiết bị ngoại vi</p>
-            <p class="text-xs text-gray-600 mb-2"><strong class="text-primary-700">Mục tiêu:</strong> Rèn luyện các thao tác cơ bản với tệp tin và thư mục trên Windows như tạo, sao chép, di chuyển, đổi tên, xóa và khôi phục tệp tin.</p>
-            <p class="text-xs text-gray-600 mb-3 flex-1"><strong class="text-primary-700">Tóm tắt:</strong> Tạo cây thư mục <code class="bg-gray-100 px-1 rounded text-[10px]">ThucHanh_hotensinhvien</code>, thực hành tạo tệp văn bản, sao chép (Ctrl+C/V), di chuyển (Ctrl+X/V), xóa tạm thời (Delete) và xóa vĩnh viễn (Shift+Delete), khôi phục từ Recycle Bin.</p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">File Explorer</span>
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">Thư mục</span>
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">Copy/Paste</span>
-            </div>
-            <a href="Bài 1.Thao tác cơ bản với tệp tin và thư mục.pdf" target="_blank" class="mt-auto inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-white bg-primary-700 hover:bg-primary-800 px-4 py-2 rounded-lg transition shadow-sm">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              Xem sản phẩm
-            </a>
-          </div>
-        </div>
-
-        <!-- ========== DỰ ÁN 2 ========== -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden card flex flex-col">
-          <div class="h-1.5 bg-gradient-to-r from-purple-600 to-pink-500"></div>
-          <div class="p-6 flex flex-col flex-1">
-            <div class="flex items-center gap-2 mb-3">
-              <span class="badge bg-purple-100 text-purple-800">Bài 2</span>
-              <span class="text-xs text-gray-400">Mục 2.4</span>
-            </div>
-            <h3 class="text-base font-bold text-gray-900 mb-1">Tìm kiếm và đánh giá thông tin học thuật</h3>
-            <p class="text-xs text-gray-400 italic mb-3">Khai thác dữ liệu và thông tin</p>
-            <p class="text-xs text-gray-600 mb-2"><strong class="text-primary-700">Mục tiêu:</strong> Rèn luyện kỹ năng tìm kiếm, thu thập và đánh giá thông tin học thuật có hệ thống về chủ đề RAG (Retrieval-Augmented Generation).</p>
-            <p class="text-xs text-gray-600 mb-3 flex-1"><strong class="text-primary-700">Tóm tắt:</strong> Sử dụng Google Scholar, arXiv, ACL Anthology, IEEE Xplore để tìm kiếm với từ khóa "Retrieval-Augmented Generation", "LLM hallucinations mitigation". Đánh giá 11 tài liệu tham khảo theo chuẩn Harvard, phân loại độ tin cậy Cao/Trung bình.</p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">RAG</span>
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">Google Scholar</span>
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">Harvard</span>
-            </div>
-            <a href="Bài 2. Tìm kiếm và đánh giá thông tin học thuật.pdf" target="_blank" class="mt-auto inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-white bg-primary-700 hover:bg-primary-800 px-4 py-2 rounded-lg transition shadow-sm">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              Xem sản phẩm
-            </a>
-          </div>
-        </div>
-
-        <!-- ========== DỰ ÁN 3 ========== -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden card flex flex-col">
-          <div class="h-1.5 bg-gradient-to-r from-emerald-600 to-teal-500"></div>
-          <div class="p-6 flex flex-col flex-1">
-            <div class="flex items-center gap-2 mb-3">
-              <span class="badge bg-emerald-100 text-emerald-800">Bài 3</span>
-              <span class="text-xs text-gray-400">Mục 3.4</span>
-            </div>
-            <h3 class="text-base font-bold text-gray-900 mb-1">Viết Prompt hiệu quả cho các tác vụ học tập</h3>
-            <p class="text-xs text-gray-400 italic mb-3">Tổng quan về AI / Giao tiếp trong môi trường số</p>
-            <p class="text-xs text-gray-600 mb-2"><strong class="text-primary-700">Mục tiêu:</strong> So sánh hiệu quả giữa Prompt cơ bản, cải tiến và nâng cao (Role Prompting + Chain-of-Thought) trên 3 tác vụ học tập.</p>
-            <p class="text-xs text-gray-600 mb-3 flex-1"><strong class="text-primary-700">Tóm tắt:</strong> Thực hiện 3 tác vụ: (1) Tóm tắt sách "Introduction to Machine Learning", (2) Giải thích Overfitting, (3) Tạo câu hỏi ôn tập ML. Prompt nâng cao cho chất lượng vượt trội nhờ giảm thiểu sự mơ hồ.</p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">Prompt Engineering</span>
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">Chain-of-Thought</span>
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">Role Prompt</span>
-            </div>
-            <a href="Bài 3. Viết promt hiệu quả cho các tác vụ học tập-đã nén.pdf" target="_blank" class="mt-auto inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-white bg-primary-700 hover:bg-primary-800 px-4 py-2 rounded-lg transition shadow-sm">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              Xem sản phẩm
-            </a>
-          </div>
-        </div>
-
-        <!-- ========== DỰ ÁN 4 ========== -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden card flex flex-col">
-          <div class="h-1.5 bg-gradient-to-r from-orange-600 to-amber-500"></div>
-          <div class="p-6 flex flex-col flex-1">
-            <div class="flex items-center gap-2 mb-3">
-              <span class="badge bg-orange-100 text-orange-800">Bài 4</span>
-              <span class="text-xs text-gray-400">Mục 4.4</span>
-            </div>
-            <h3 class="text-base font-bold text-gray-900 mb-1">Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm</h3>
-            <p class="text-xs text-gray-400 italic mb-3">Giao tiếp và hợp tác trong môi trường số</p>
-            <p class="text-xs text-gray-600 mb-2"><strong class="text-primary-700">Mục tiêu:</strong> Tổ chức và điều phối cuộc họp nhóm trực tuyến hiệu quả với chủ đề "DSA – Nền tảng cốt lõi để tối ưu hóa mô hình AI".</p>
-            <p class="text-xs text-gray-600 mb-3 flex-1"><strong class="text-primary-700">Tóm tắt:</strong> Nhóm 3 (4 thành viên), họp qua Zoom ngày 12/04/2026. Vai trò: Tạ Nguyễn Tiến Đạt – Nhóm trưởng/Điều phối. Công cụ: Google Docs, Google Drive, Zoom. Nội dung: Tầm quan trọng của Độ phức tạp thuật toán trong AI.</p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">Zoom</span>
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">Google Docs</span>
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">DSA</span>
-            </div>
-            <div class="mt-auto flex gap-2">
-              <a href="Bài 4. Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm.pdf" target="_blank" class="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-white bg-primary-700 hover:bg-primary-800 px-3 py-2 rounded-lg transition shadow-sm">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                Xem sản phẩm
-              </a>
-              <a href="video1057534946.mp4" target="_blank" class="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-white bg-red-600 hover:bg-red-700 px-3 py-2 rounded-lg transition shadow-sm">
-                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                Video minh chứng
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- ========== DỰ ÁN 5 ========== -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden card flex flex-col">
-          <div class="h-1.5 bg-gradient-to-r from-red-600 to-rose-500"></div>
-          <div class="p-6 flex flex-col flex-1">
-            <div class="flex items-center gap-2 mb-3">
-              <span class="badge bg-red-100 text-red-800">Bài 5</span>
-              <span class="text-xs text-gray-400">Mục 5.4</span>
-            </div>
-            <h3 class="text-base font-bold text-gray-900 mb-1">Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung</h3>
-            <p class="text-xs text-gray-400 italic mb-3">Sáng tạo nội dung số — Báo cáo chuyên sâu 3 giai đoạn</p>
-            <p class="text-xs text-gray-600 mb-2"><strong class="text-primary-700">Mục tiêu:</strong> Nghiên cứu chuyên sâu ứng dụng 7 công cụ GenAI (ChatGPT-4o, Claude 3.5, Gemini, Midjourney, DALL-E 3, Imagen 3, Canva) vào 3 giai đoạn: Sáng tạo văn bản, Tạo hình ảnh & Thiết kế Infographic về quy trình RAG.</p>
-            <p class="text-xs text-gray-600 mb-3 flex-1"><strong class="text-primary-700">Tóm tắt:</strong> Giai đoạn I — So sánh ChatGPT (kiến trúc sư hệ thống), Claude (giảng viên dùng ẩn dụ), Gemini (tra cứu thực tế). Giai đoạn II — Midjourney tạo nền nghệ thuật, DALL-E 3 vẽ sơ đồ luồng dữ liệu chính xác, Imagen 3 tạo ảnh chân thực. Giai đoạn III — Canva Magic Studio tích hợp đa phương thức. Phát hiện ảo giác kỹ thuật (Gemini nhầm RAG với fine-tuning), khẳng định vai trò con người là "kiến trúc sư ngữ nghĩa" và "chốt chặn kiểm duyệt cuối cùng".</p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">Prompt Engineering</span>
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">RAG</span>
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">Infographic</span>
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">Hallucination</span>
-            </div>
-            <a href="Bài 5. Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung.pdf" target="_blank" class="mt-auto inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-white bg-primary-700 hover:bg-primary-800 px-4 py-2 rounded-lg transition shadow-sm">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              Xem sản phẩm
-            </a>
-          </div>
-        </div>
-
-        <!-- ========== DỰ ÁN 6 ========== -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden card flex flex-col">
-          <div class="h-1.5 bg-gradient-to-r from-indigo-600 to-violet-500"></div>
-          <div class="p-6 flex flex-col flex-1">
-            <div class="flex items-center gap-2 mb-3">
-              <span class="badge bg-indigo-100 text-indigo-800">Bài 6</span>
-              <span class="text-xs text-gray-400">Mục 6.4</span>
-            </div>
-            <h3 class="text-base font-bold text-gray-900 mb-1">Sử dụng AI có trách nhiệm trong học tập và nghiên cứu</h3>
-            <p class="text-xs text-gray-400 italic mb-3">An toàn và liêm chính học thuật</p>
-            <p class="text-xs text-gray-600 mb-2"><strong class="text-primary-700">Mục tiêu:</strong> Xây dựng bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm dựa trên phân tích chính sách của ĐHQGHN, VinUni, RMIT.</p>
-            <p class="text-xs text-gray-600 mb-3 flex-1"><strong class="text-primary-700">Tóm tắt:</strong> Phân tích chính sách liêm chính học thuật của ĐHQGHN (Hướng dẫn 2383/HD-ĐHQGHN), so sánh với VinUni (AI Assessment Scale) và RMIT (OCM). Xây dựng bộ 5 nguyên tắc TRUST: Transparency, Responsibility, Understanding, Skepticism, Tool not Substitute.</p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">Đạo đức AI</span>
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">TRUST</span>
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">Liêm chính</span>
-            </div>
-            <a href="Bài 6. Sử dụng AI có trách nhiệm trong học tập và nghiên cứu.pdf" target="_blank" class="mt-auto inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-white bg-primary-700 hover:bg-primary-800 px-4 py-2 rounded-lg transition shadow-sm">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              Xem sản phẩm
-            </a>
-          </div>
-        </div>
-
-        <!-- ========== DỰ ÁN 7 ========== -->
-        <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden card flex flex-col">
-          <div class="h-1.5 bg-gradient-to-r from-cyan-600 to-sky-500"></div>
-          <div class="p-6 flex flex-col flex-1">
-            <div class="flex items-center gap-2 mb-3">
-              <span class="badge bg-cyan-100 text-cyan-800">Bài 7</span>
-              <span class="text-xs text-gray-400">Bài tập 1 mục 7.4</span>
-            </div>
-            <h3 class="text-base font-bold text-gray-900 mb-1">Phân tích tài liệu với trợ lý nghiên cứu AI</h3>
-            <p class="text-xs text-gray-400 italic mb-3">Ứng dụng Vision Transformer trong chẩn đoán viêm phổi qua ảnh X-Quang</p>
-            <p class="text-xs text-gray-600 mb-2"><strong class="text-primary-700">Mục tiêu:</strong> Sử dụng Elicit (trợ lý nghiên cứu AI) để tìm kiếm, tổng hợp và so sánh 5 bài báo khoa học về mô hình Vision Transformer (ViT) trong chẩn đoán bệnh viêm phổi từ ảnh X-Quang.</p>
-            <p class="text-xs text-gray-600 mb-3 flex-1"><strong class="text-primary-700">Tóm tắt:</strong> Tìm kiếm với truy vấn "Vision Transformer pneumonia chest X-ray classification". Phân tích 5 bài báo từ ICLR, IEEE Access, Medical Image Analysis. Kết quả: ViT vượt trội CNN (94-97.5% accuracy so với 90-92%), AUC lên tới 0.991 (MS-ViT).</p>
-            <div class="flex flex-wrap gap-1.5 mb-3">
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">Elicit</span>
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">Vision Transformer</span>
-              <span class="text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded">Y tế AI</span>
-            </div>
-            <a href="Bài 7. Phân tích tài liệu với trợ lý nghiên cứu AI.pdf" target="_blank" class="mt-auto inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-white bg-primary-700 hover:bg-primary-800 px-4 py-2 rounded-lg transition shadow-sm">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-              Xem sản phẩm
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ============== SUMMARY ============== -->
-    <section id="panel-summary" class="tab-panel max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 hidden">
-
-      <h2 class="text-3xl font-extrabold text-gray-900 mb-2">&#128221; Tổng kết &amp; Cảm nhận</h2>
-      <p class="text-gray-500 mb-8">Những trải nghiệm, kiến thức và thách thức trong quá trình xây dựng Portfolio.</p>
-
-      <div class="space-y-8">
-
-        <!-- Trải nghiệm -->
-        <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-700">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
-            </div>
-            <h3 class="text-lg font-bold text-gray-900">Trải nghiệm &amp; Cảm nhận cá nhân</h3>
-          </div>
-          <div class="text-sm text-gray-600 leading-relaxed space-y-3">
-            <p>Quá trình thực hiện dự án Portfolio này là một hành trình học tập đầy thú vị và bổ ích. Từ những bài tập đầu tiên về thao tác cơ bản với tệp tin, tôi đã dần làm quen và thành thạo các kỹ năng số quan trọng. Việc tìm kiếm và đánh giá thông tin học thuật về RAG đã giúp tôi hiểu sâu hơn về một trong những công nghệ cốt lõi của AI hiện đại.</p>
-            <p>Đặc biệt, bài tập về Prompt Engineering đã mở ra cho tôi một góc nhìn hoàn toàn mới về cách tương tác hiệu quả với AI. Việc so sánh giữa prompt cơ bản, cải tiến và nâng cao cho thấy rõ ràng: chất lượng đầu vào quyết định chất lượng đầu ra. Đây là bài học vô cùng giá trị mà tôi sẽ áp dụng trong suốt quá trình học tập và nghiên cứu sau này.</p>
-            <p>Dự án nhóm về DSA đã rèn luyện cho tôi kỹ năng tổ chức, điều phối và làm việc nhóm từ xa. Tôi cảm thấy tự hào khi đã hoàn thành tốt vai trò nhóm trưởng, đảm bảo cuộc họp diễn ra đúng tiến độ và đạt được mục tiêu đề ra.</p>
-          </div>
-        </div>
-
-        <!-- Kiến thức & Kỹ năng -->
-        <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-green-100 flex items-center justify-center text-green-700">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-            </div>
-            <h3 class="text-lg font-bold text-gray-900">Kiến thức &amp; Kỹ năng quan trọng nhất</h3>
-          </div>
-          <div class="grid sm:grid-cols-2 gap-3">
-            <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-              <span class="w-7 h-7 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-xs font-bold shrink-0">1</span>
-              <div><p class="text-sm font-semibold text-gray-900">Kỹ năng tìm kiếm học thuật</p><p class="text-xs text-gray-500">Sử dụng thành thạo Google Scholar, arXiv, IEEE Xplore với các toán tử nâng cao</p></div>
-            </div>
-            <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-              <span class="w-7 h-7 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-xs font-bold shrink-0">2</span>
-              <div><p class="text-sm font-semibold text-gray-900">Prompt Engineering</p><p class="text-xs text-gray-500">Kỹ thuật viết prompt theo cấp độ: cơ bản → cải tiến → nâng cao (Role + CoT)</p></div>
-            </div>
-            <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-              <span class="w-7 h-7 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-xs font-bold shrink-0">3</span>
-              <div><p class="text-sm font-semibold text-gray-900">Công cụ hợp tác trực tuyến</p><p class="text-xs text-gray-500">Zoom, Google Docs, Google Drive trong tổ chức và điều phối nhóm</p></div>
-            </div>
-            <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-              <span class="w-7 h-7 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-xs font-bold shrink-0">4</span>
-              <div><p class="text-sm font-semibold text-gray-900">AI tạo sinh &amp; Đạo đức AI</p><p class="text-xs text-gray-500">Sử dụng 7 công cụ AI có trách nhiệm; xây dựng bộ nguyên tắc TRUST</p></div>
-            </div>
-            <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-              <span class="w-7 h-7 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-xs font-bold shrink-0">5</span>
-              <div><p class="text-sm font-semibold text-gray-900">Phân tích tài liệu với AI</p><p class="text-xs text-gray-500">Elicit, tổng hợp và so sánh 5 bài báo khoa học về Vision Transformer</p></div>
-            </div>
-            <div class="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-              <span class="w-7 h-7 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-xs font-bold shrink-0">6</span>
-              <div><p class="text-sm font-semibold text-gray-900">Xây dựng Portfolio</p><p class="text-xs text-gray-500">Thiết kế website cá nhân với HTML, Tailwind CSS, giao diện responsive</p></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tâm đắc & Thách thức -->
-        <div class="bg-white border border-gray-200 rounded-xl p-6 shadow-sm">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-amber-700">
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            </div>
-            <h3 class="text-lg font-bold text-gray-900">Điểm tâm đắc &amp; Thách thức</h3>
-          </div>
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div class="p-4 bg-green-50 border border-green-200 rounded-lg">
-              <p class="font-bold text-green-800 text-sm mb-2">&#9733; Điểm tâm đắc nhất</p>
-              <p class="text-sm text-gray-700">Tôi tâm đắc nhất với bài học về "Prompt Engineering". Khả năng điều khiển chất lượng đầu ra của AI thông qua việc thiết kế prompt có cấu trúc là một kỹ năng cực kỳ mạnh mẽ. Việc so sánh trực tiếp giữa prompt cơ bản và prompt nâng cao (Role Prompting + Chain-of-Thought) đã cho tôi thấy rõ sức mạnh của việc "lập trình bằng ngôn ngữ tự nhiên".</p>
-            </div>
-            <div class="p-4 bg-red-50 border border-red-200 rounded-lg">
-              <p class="font-bold text-red-800 text-sm mb-2">&#9888; Thách thức lớn nhất</p>
-              <p class="text-sm text-gray-700">Thách thức lớn nhất là việc tổng hợp và trình bày thông tin từ 7 bài tập khác nhau thành một sản phẩm thống nhất, mạch lạc. Mỗi bài tập có chủ đề, định dạng và mục tiêu riêng. Việc thiết kế giao diện Portfolio sao cho vừa chuyên nghiệp, vừa dễ điều hướng, vừa hiển thị đầy đủ thông tin là một bài toán khó đòi hỏi sự cân nhắc kỹ lưỡng.</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Quote kết thúc -->
-      <div class="mt-10 text-center py-8 px-6 bg-gradient-to-r from-primary-900 to-primary-700 rounded-xl shadow-lg">
-        <p class="text-white/80 text-sm italic mb-2">"Công nghệ số không phải là đích đến, mà là hành trang để tôi vững bước trên con đường chinh phục tri thức."</p>
-        <p class="text-white font-semibold text-sm">— Tạ Nguyễn Tiến Đạt —</p>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ======================== FOOTER ======================== -->
-  <footer class="bg-white border-t border-gray-200 mt-8">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p class="text-xs text-gray-400">&copy; 2026 Tạ Nguyễn Tiến Đạt &mdash; Mã SV: 25022821 &mdash; Lớp: K70A-AI1</p>
-        <p class="text-xs text-gray-400">Trường Đại học Công nghệ - Đại học Quốc gia Hà Nội</p>
-        <p class="text-xs text-gray-400">Môn: Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</p>
+        <div class="page-footer">&copy; 2026 Nguyễn Ngọc Bảo Châu &middot; Đại học Kinh tế - ĐHQGHN</div>
       </div>
     </div>
-  </footer>
 
-  <!-- ======================== JAVASCRIPT ======================== -->
+    <!-- ABOUT - Cream -->
+    <div class="page" id="page-about">
+      <div class="page-inner">
+        <div class="about-wrap">
+          <div class="about-side">
+            <div class="about-avatar">
+              <img src="portfolio/avt.jpg" alt="Nguyễn Ngọc Bảo Châu">
+            </div>
+            <h3>Nguyễn Ngọc Bảo Châu</h3>
+            <div class="role">Sinh viên Kinh tế &middot; ĐH Kinh tế - ĐHQGHN</div>
+            <div class="mssv">MSSV: 25050864</div>
+          </div>
+          <div class="about-main">
+            <div class="tag"><i class="far fa-smile"></i> Giới thiệu</div>
+            <h2>Về <span class="grad">tôi</span></h2>
+            <p>
+              Tôi là sinh viên ngành Kinh tế, đam mê khám phá cách thức
+              công nghệ số và trí tuệ nhân tạo đang chuyển đổi nền kinh tế
+              toàn cầu. Portfolio này là hành trình ghi lại những kỹ năng
+              số tôi đã học được qua môn <strong>"Nhập môn Công nghệ số và
+              Ứng dụng Trí tuệ nhân tạo"</strong>.
+            </p>
+            <p>
+              <strong>Mục tiêu học tập:</strong> Trang bị kiến thức nền tảng
+              về công nghệ số và AI, phát triển tư duy phân tích và ứng dụng
+              công nghệ vào lĩnh vực kinh tế - tài chính.
+            </p>
+            <div class="about-tags">
+              <span>Kinh tế số</span>
+              <span>AI &amp; Data</span>
+              <span>Tư duy phân tích</span>
+              <span>Chuyển đổi số</span>
+              <span>Công nghệ tài chính</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECTS - Violet -->
+    <div class="page" id="page-projects">
+      <div class="page-inner">
+        <div class="proj-header">
+          <div>
+            <div class="tag"><i class="fas fa-folder-open"></i> Dự án</div>
+            <h2>Bài tập <span class="grad">học phần</span></h2>
+            <div class="desc">Các bài tập đã hoàn thành trong khuôn khổ môn học</div>
+          </div>
+          <div class="proj-count">06</div>
+        </div>
+
+        <div class="proj-grid">
+          <a class="proj-card" href="Bài 1.Thao tác cơ bản với tệp tin và thư mục.pdf" target="_blank">
+            <div class="p-top">
+              <div class="num">01</div>
+              <div class="icon-box"><i class="fas fa-folder"></i></div>
+            </div>
+            <div class="bai">Bài 1 &middot; Máy tính &amp; Thiết bị ngoại vi</div>
+            <h3>Thao tác cơ bản với tệp tin và thư mục</h3>
+            <p>Cấu trúc thư mục tối ưu và quy tắc đặt tên tệp khoa học.</p>
+            <div class="meta"><span>Quản lý tệp</span><span>Cấu trúc thư mục</span></div>
+            <div class="proj-btn">Xem sản phẩm <i class="fas fa-arrow-right"></i></div>
+          </a>
+          <a class="proj-card" href="Bài 2.Tìm kiếm và đánh giá thông tin học thuật.pdf" target="_blank">
+            <div class="p-top">
+              <div class="num">02</div>
+              <div class="icon-box"><i class="fas fa-search"></i></div>
+            </div>
+            <div class="bai">Bài 2 &middot; Khai thác dữ liệu &amp; Thông tin</div>
+            <h3>Tìm kiếm và đánh giá thông tin học thuật</h3>
+            <p>Toán tử tìm kiếm nâng cao và đánh giá độ tin cậy của nguồn.</p>
+            <div class="meta"><span>Toán tử tìm kiếm</span><span>Đánh giá nguồn</span></div>
+            <div class="proj-btn">Xem sản phẩm <i class="fas fa-arrow-right"></i></div>
+          </a>
+          <a class="proj-card" href="Bài 3.Viết prompt hiệu quả cho các tác vụ học tập.pdf" target="_blank">
+            <div class="p-top">
+              <div class="num">03</div>
+              <div class="icon-box"><i class="fas fa-pen-fancy"></i></div>
+            </div>
+            <div class="bai">Bài 3 &middot; Tổng quan về Trí tuệ nhân tạo</div>
+            <h3>Viết Prompt hiệu quả cho các tác vụ học tập</h3>
+            <p>So sánh Prompt ban đầu và cải tiến, phân tích chất lượng đầu ra.</p>
+            <div class="meta"><span>Prompt Engineering</span><span>AI</span></div>
+            <div class="proj-btn">Xem sản phẩm <i class="fas fa-arrow-right"></i></div>
+          </a>
+          <a class="proj-card" href="Bài 4.Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm.pdf" target="_blank">
+            <div class="p-top">
+              <div class="num">04</div>
+              <div class="icon-box"><i class="fas fa-users"></i></div>
+            </div>
+            <div class="bai">Bài 4 &middot; Giao tiếp &amp; Hợp tác trực tuyến</div>
+            <h3>Công cụ hợp tác trực tuyến cho dự án nhóm</h3>
+            <p>Quản lý dự án nhóm và phối hợp trực tuyến hiệu quả.</p>
+            <div class="meta"><span>Quản lý dự án</span><span>Hợp tác nhóm</span></div>
+            <div class="proj-btn">Xem sản phẩm <i class="fas fa-arrow-right"></i></div>
+          </a>
+          <a class="proj-card" href="Bài 5.Sử dụng AI tạo sinh để hỗ trợ sáng tạo nội dung.pdf" target="_blank">
+            <div class="p-top">
+              <div class="num">05</div>
+              <div class="icon-box"><i class="fas fa-wand-magic-sparkles"></i></div>
+            </div>
+            <div class="bai">Bài 5 &middot; Sáng tạo nội dung số</div>
+            <h3>Sử dụng AI tạo sinh hỗ trợ sáng tạo nội dung</h3>
+            <p>Nội dung số hoàn thiện được hỗ trợ bởi AI tạo sinh.</p>
+            <div class="meta"><span>AI Sinh tạo</span><span>Nội dung số</span></div>
+            <div class="proj-btn">Xem sản phẩm <i class="fas fa-arrow-right"></i></div>
+          </a>
+          <a class="proj-card" href="Bài 6.Sử dụng AI có trách nhiệm trong học tập và nghiên cứu.pdf" target="_blank">
+            <div class="p-top">
+              <div class="num">06</div>
+              <div class="icon-box"><i class="fas fa-shield-halved"></i></div>
+            </div>
+            <div class="bai">Bài 6 &middot; An toàn &amp; Liêm chính học thuật</div>
+            <h3>Sử dụng AI có trách nhiệm trong học tập</h3>
+            <p>Nguyên tắc cá nhân về sử dụng AI có trách nhiệm.</p>
+            <div class="meta"><span>Đạo đức AI</span><span>Liêm chính</span></div>
+            <div class="proj-btn">Xem sản phẩm <i class="fas fa-arrow-right"></i></div>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUMMARY - Teal -->
+    <div class="page" id="page-summary">
+      <div class="page-inner">
+        <div class="summ-header">
+          <div class="tag"><i class="fas fa-star"></i> Tổng kết</div>
+          <h2>Hành trình &amp; <span class="grad">Trải nghiệm</span></h2>
+          <div class="desc">Những điều tôi học được từ dự án Portfolio này</div>
+        </div>
+
+        <div class="summ-grid">
+          <div class="summ-card">
+            <div class="icon-box"><i class="fas fa-lightbulb"></i></div>
+            <h3>Kiến thức nổi bật</h3>
+            <p>Tổ chức dữ liệu khoa học, khai thác thông tin học thuật, viết Prompt tối ưu, hợp tác nhóm, sáng tạo nội dung với AI.</p>
+          </div>
+          <div class="summ-card">
+            <div class="icon-box"><i class="fas fa-heart"></i></div>
+            <h3>Điểm tâm đắc</h3>
+            <p>Khả năng của AI tạo sinh trong hỗ trợ học tập và xây dựng bộ nguyên tắc sử dụng AI có trách nhiệm.</p>
+          </div>
+          <div class="summ-card">
+            <div class="icon-box"><i class="fas fa-mountain"></i></div>
+            <h3>Thách thức &amp; Bài học</h3>
+            <p>Tổng hợp kiến thức từ nhiều bài học thành sản phẩm thống nhất, rèn luyện tư duy hệ thống và sáng tạo.</p>
+          </div>
+          <div class="summ-card">
+            <div class="icon-box"><i class="fas fa-rocket"></i></div>
+            <h3>Định hướng tương lai</h3>
+            <p>Phát triển kỹ năng số, hướng tới chuyên gia kinh tế ứng dụng công nghệ và AI vào thực tiễn kinh doanh.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
   <script>
     (function() {
-      const tabs = ['home', 'projects', 'summary'];
-      const panels = {};
-      tabs.forEach(t => panels[t] = document.getElementById('panel-' + t));
-
-      const navLinks = document.querySelectorAll('[data-tab]');
-      const mobileMenu = document.getElementById('mobile-menu');
-      const menuBtn = document.getElementById('menu-btn');
-      const backToTop = document.getElementById('back-to-top');
-
-      // Switch tab
-      window.switchTab = function(tabId) {
-        tabs.forEach(t => { panels[t].classList.add('hidden'); });
-        if (panels[tabId]) panels[tabId].classList.remove('hidden');
-        navLinks.forEach(l => {
-          l.classList.remove('active');
-          if (l.dataset.tab === tabId) l.classList.add('active');
-        });
-        mobileMenu.classList.add('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      'use strict';
+      var tabs = document.querySelectorAll('.nav-tabs li button');
+      var pages = {
+        home: document.getElementById('page-home'),
+        about: document.getElementById('page-about'),
+        projects: document.getElementById('page-projects'),
+        summary: document.getElementById('page-summary')
       };
-
-      // Nav click handlers
-      navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-          e.preventDefault();
-          switchTab(this.dataset.tab);
+      tabs.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          tabs.forEach(function(b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          var pageId = btn.getAttribute('data-page');
+          Object.keys(pages).forEach(function(key) {
+            pages[key].classList.remove('active');
+          });
+          if (pages[pageId]) {
+            pages[pageId].classList.add('active');
+          }
         });
       });
-
-      // Mobile menu toggle
-      menuBtn.addEventListener('click', function() {
-        mobileMenu.classList.toggle('hidden');
-      });
-
-      // Back to top
-      window.addEventListener('scroll', function() {
-        if (window.scrollY > 400) backToTop.classList.add('show');
-        else backToTop.classList.remove('show');
-      });
-
-      // Init from hash
-      const hash = window.location.hash.replace('#', '');
-      const defaultTab = (hash && panels[hash]) ? hash : 'home';
-      switchTab(defaultTab);
     })();
   </script>
 
